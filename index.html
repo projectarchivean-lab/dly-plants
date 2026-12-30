@@ -36,9 +36,74 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+            .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+            .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        #preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #0c0a09;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: dlyFadeOut 3s ease-in-out 1.6s forwards;
+        will-change: opacity;
+        }
+
+        #preloader-logo {
+            height: 300px;
+            width: auto;
+            max-width: 75vw;
+            object-fit: contain;
+            mix-blend-mode: screen;
+            animation: dlyZoomOut 3s ease-in-out 1.0s forwards;
+            will-change: opacity, transform;
+        }
+        @media (min-width:768 px){
+            #preloder-logo{
+                height: 240px;
+            }
+        }
+
+        @keyframes dlyFadeOut {
+            0% {
+                opacity: 1;
+                visibility: visible;
+            }
+            99% {
+                opacity: 0;
+                visibility: visible;
+                pointer-events: none;
+            }
+            100% {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
+
+        @keyframes dlyZoomOut {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.12);
+            }
+        }
     </style>
 </head>
 <body class="bg-stone-50 text-stone-800 antialiased has-[:checked]:overflow-hidden">
+    <!-- ==================== PRELOADER ==================== -->
+    <div id="preloader">
+        <img id="preloader-logo" src="assets/Logo DLY/dly.png" alt="DLY PLANTS Logo">
+    </div>
 
     <!-- ==================== NAVIGATION ==================== -->
     <nav id="navbar" class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-8 py-4 bg-stone-950/50 backdrop-blur-md">
@@ -75,6 +140,20 @@
                 </svg>
             </a>
         </div>
+
+        <button id="menu-btn" class="md:hidden p-2 text-white focus:outline-none" aria-label="Buka Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-stone-950/95 backdrop-blur-md text-white shadow-lg flex-col gap-4 px-8 py-6 z-50 border-t border-stone-800">
+            <a href="#home" class="block hover:text-emerald-300 transition">Home</a>
+            <a href="#portfolio" class="block hover:text-emerald-300 transition">Portfolio</a>
+            <a href="#layanan" class="block hover:text-emerald-300 transition">Layanan</a>
+            <a href="#kontak" class="block hover:text-emerald-300 transition">Contact</a>
+        </div>
     </nav>
 
     <!-- ==================== HERO SECTION ==================== -->
@@ -84,6 +163,10 @@
         </div>
 
         <div class="relative z-10 max-w-4xl mx-auto text-center px-6">
+            <div class="w-full flex justify-center mb-6">
+                <img src="assets/Logo DLY/dly.png" alt="DLY PLANTS Logo"
+                    class="h-24 md:h-28 w-auto object-contain mix-blend-screen opacity-95">
+            </div>
             <h1 class="text-4xl md:text-6xl font-serif font-light tracking-wide leading-tight mb-6">
                 Bring Nature Into <br>
                 <span class="font-normal text-white">Your Living Space</span>
@@ -95,14 +178,14 @@
                 <a href="#portfolio" class="bg-emerald-700 hover:bg-emerald-600 text-white px-8 py-3.5 rounded-sm font-medium tracking-wide transition shadow-lg">
                     Lihat Proyek Kami
                 </a>
-                <a href="#tentang" class="border border-stone-400 hover:border-white text-white px-8 py-3.5 rounded-sm font-medium tracking-wide transition">
+                <button type="button" onclick="openBioModal()" class="border border-stone-400 hover:border-white text-white px-8 py-3.5 rounded-sm font-medium tracking-wide transition cursor-pointer">
                     Pelajari Sistem Biologis
-                </a>
+                </button>
             </div>
         </div>
 
         <!-- Floating WhatsApp Button -->
-        <a href="https://wa.me/628123456789?text=Halo%20DLY%20PLANTS,%20saya%20tertarik%20konsultasi%20pembuatan%20natural%20pond."
+        <a href="https://wa.me/6282242700204?text=Halo%20DLY%20PLANTS,%20saya%20tertarik%20konsultasi%20pembuatan%20natural%20pond."
            target="_blank"
            class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-xl hover:bg-[#20ba5a] hover:scale-110 transition-all duration-300 flex items-center justify-center group"
            title="Hubungi Kami via WhatsApp">
@@ -184,9 +267,9 @@
             <div class="max-w-6xl mx-auto flex justify-between items-center">
                 <div class="text-stone-900 font-serif text-xl tracking-wider font-semibold">DLY PLANTS</div>
                 <div class="flex items-center gap-6 text-xs tracking-widest font-medium">
-                    <label for="modal-proyek-1" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">HOME</label>
-                    <label for="modal-proyek-1" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">PROFIL</label>
-                    <label for="modal-proyek-1" class="text-emerald-600 cursor-pointer transition font-bold">PROYEK</label>
+                    <button type="button" onclick="closeAndScroll('modal-proyek-1', '#home')" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">HOME</button>
+                    <button type="button" onclick="closeAndScroll('modal-proyek-1', '#layanan')" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">PROFIL</button>
+                    <button type="button" onclick="closeAndScroll('modal-proyek-1', '#portfolio')" class="text-emerald-600 cursor-pointer transition font-bold">PROYEK</button>
                     <label for="modal-proyek-1" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">&larr; KEMBALI</label>
                 </div>
             </div>
@@ -288,12 +371,12 @@
                 <div>
                     <h4 class="font-serif text-lg mb-2 text-white">Hubungi Konsultasi Kebun Taman Andal</h4>
                     <p class="text-emerald-100/80 font-light max-w-sm mb-4">Jadwalkan survei lokasi halaman Anda bersama tim ahli landscape kami.</p>
-                    <a href="https://wa.me/628123456789" target="_blank" class="inline-flex items-center gap-2 bg-white text-[#0d5c46] px-5 py-2.5 rounded-full font-medium shadow-sm hover:bg-emerald-50 transition">
+                    <a href="https://wa.me/6282242700204" target="_blank" class="inline-flex items-center gap-2 bg-white text-[#0d5c46] px-5 py-2.5 rounded-full font-medium shadow-sm hover:bg-emerald-50 transition">
                         Kirim Pesan WhatsApp &rarr;
                     </a>
                 </div>
                 <div class="space-y-2 text-xs text-emerald-100/70 md:text-right md:space-y-3">
-                    <div>📍 Jl. Alamat Kantor Perusahaan No.12, Kota Semarang</div>
+                    <div>📍 Batang, Jawa Tengah </div>
                     <div>✉️ support@dlyplants.com</div>
                     <div>© 2026 DLY PLANTS LANDSCAPE. All rights reserved.</div>
                 </div>
@@ -341,9 +424,9 @@
             <div class="max-w-6xl mx-auto flex justify-between items-center">
                 <div class="text-stone-900 font-serif text-xl tracking-wider font-semibold">DLY PLANTS</div>
                 <div class="flex items-center gap-6 text-xs tracking-widest font-medium">
-                    <label for="modal-proyek-2" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">HOME</label>
-                    <label for="modal-proyek-2" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">PROFIL</label>
-                    <label for="modal-proyek-2" class="text-emerald-600 cursor-pointer transition font-bold">PROYEK</label>
+                    <button type="button" onclick="closeAndScroll('modal-proyek-2', '#home')" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">HOME</button>
+                    <button type="button" onclick="closeAndScroll('modal-proyek-2', '#layanan')" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">PROFIL</button>
+                    <button type="button" onclick="closeAndScroll('modal-proyek-2', '#portfolio')" class="text-emerald-600 cursor-pointer transition font-bold">PROYEK</button>
                     <label for="modal-proyek-2" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">&larr; KEMBALI</label>
                 </div>
             </div>
@@ -445,12 +528,12 @@
                 <div>
                     <h4 class="font-serif text-lg mb-2 text-white">Hubungi Konsultasi Kebun Taman Andal</h4>
                     <p class="text-emerald-100/80 font-light max-w-sm mb-4">Jadwalkan survei lokasi halaman Anda bersama tim ahli landscape kami.</p>
-                    <a href="https://wa.me/628123456789" target="_blank" class="inline-flex items-center gap-2 bg-white text-[#0d5c46] px-5 py-2.5 rounded-full font-medium shadow-sm hover:bg-emerald-50 transition">
+                    <a href="https://wa.me/6282242700204" target="_blank" class="inline-flex items-center gap-2 bg-white text-[#0d5c46] px-5 py-2.5 rounded-full font-medium shadow-sm hover:bg-emerald-50 transition">
                         Kirim Pesan WhatsApp &rarr;
                     </a>
                 </div>
                 <div class="space-y-2 text-xs text-emerald-100/70 md:text-right md:space-y-3">
-                    <div>📍 Jl. Alamat Kantor Perusahaan No.12, Kota Semarang</div>
+                    <div>📍 Batang, Jawa Tengah </div>
                     <div>✉️ support@dlyplants.com</div>
                     <div>© 2026 DLY PLANTS LANDSCAPE. All rights reserved.</div>
                 </div>
@@ -498,9 +581,9 @@
             <div class="max-w-6xl mx-auto flex justify-between items-center">
                 <div class="text-stone-900 font-serif text-xl tracking-wider font-semibold">DLY PLANTS</div>
                 <div class="flex items-center gap-6 text-xs tracking-widest font-medium">
-                    <label for="modal-proyek-3" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">HOME</label>
-                    <label for="modal-proyek-3" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">PROFIL</label>
-                    <label for="modal-proyek-3" class="text-emerald-600 cursor-pointer transition font-bold">PROYEK</label>
+                    <button type="button" onclick="closeAndScroll('modal-proyek-3', '#home')" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">HOME</button>
+                    <button type="button" onclick="closeAndScroll('modal-proyek-3', '#layanan')" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">PROFIL</button>
+                    <button type="button" onclick="closeAndScroll('modal-proyek-3', '#portfolio')" class="text-emerald-600 cursor-pointer transition font-bold">PROYEK</button>
                     <label for="modal-proyek-3" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">&larr; KEMBALI</label>
                 </div>
             </div>
@@ -602,12 +685,12 @@
                 <div>
                     <h4 class="font-serif text-lg mb-2 text-white">Hubungi Konsultasi Kebun Taman Andal</h4>
                     <p class="text-emerald-100/80 font-light max-w-sm mb-4">Jadwalkan survei lokasi halaman Anda bersama tim ahli landscape kami.</p>
-                    <a href="https://wa.me/628123456789" target="_blank" class="inline-flex items-center gap-2 bg-white text-[#0d5c46] px-5 py-2.5 rounded-full font-medium shadow-sm hover:bg-emerald-50 transition">
+                    <a href="https://wa.me/6282242700204" target="_blank" class="inline-flex items-center gap-2 bg-white text-[#0d5c46] px-5 py-2.5 rounded-full font-medium shadow-sm hover:bg-emerald-50 transition">
                         Kirim Pesan WhatsApp &rarr;
                     </a>
                 </div>
                 <div class="space-y-2 text-xs text-emerald-100/70 md:text-right md:space-y-3">
-                    <div>📍 Jl. Alamat Kantor Perusahaan No.12, Kota Semarang</div>
+                    <div>📍 Batang, Jawa Tengah </div>
                     <div>✉️ support@dlyplants.com</div>
                     <div>© 2026 DLY PLANTS LANDSCAPE. All rights reserved.</div>
                 </div>
@@ -655,9 +738,9 @@
             <div class="max-w-6xl mx-auto flex justify-between items-center">
                 <div class="text-stone-900 font-serif text-xl tracking-wider font-semibold">DLY PLANTS</div>
                 <div class="flex items-center gap-6 text-xs tracking-widest font-medium">
-                    <label for="modal-proyek-4" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">HOME</label>
-                    <label for="modal-proyek-4" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">PROFIL</label>
-                    <label for="modal-proyek-4" class="text-emerald-600 cursor-pointer transition font-bold">PROYEK</label>
+                    <button type="button" onclick="closeAndScroll('modal-proyek-4', '#home')" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">HOME</button>
+                    <button type="button" onclick="closeAndScroll('modal-proyek-4', '#layanan')" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">PROFIL</button>
+                    <button type="button" onclick="closeAndScroll('modal-proyek-4', '#portfolio')" class="text-emerald-600 cursor-pointer transition font-bold">PROYEK</button>
                     <label for="modal-proyek-4" class="text-stone-400 hover:text-stone-900 cursor-pointer transition">&larr; KEMBALI</label>
                 </div>
             </div>
@@ -759,12 +842,12 @@
                 <div>
                     <h4 class="font-serif text-lg mb-2 text-white">Hubungi Konsultasi Kebun Taman Andal</h4>
                     <p class="text-emerald-100/80 font-light max-w-sm mb-4">Jadwalkan survei lokasi halaman Anda bersama tim ahli landscape kami.</p>
-                    <a href="https://wa.me/628123456789" target="_blank" class="inline-flex items-center gap-2 bg-white text-[#0d5c46] px-5 py-2.5 rounded-full font-medium shadow-sm hover:bg-emerald-50 transition">
+                    <a href="https://wa.me/6282242700204" target="_blank" class="inline-flex items-center gap-2 bg-white text-[#0d5c46] px-5 py-2.5 rounded-full font-medium shadow-sm hover:bg-emerald-50 transition">
                         Kirim Pesan WhatsApp &rarr;
                     </a>
                 </div>
                 <div class="space-y-2 text-xs text-emerald-100/70 md:text-right md:space-y-3">
-                    <div>📍 Jl. Alamat Kantor Perusahaan No.12, Kota Semarang</div>
+                    <div>📍 Batang, Jawa Tengah</div>
                     <div>✉️ support@dlyplants.com</div>
                     <div>© 2026 DLY PLANTS LANDSCAPE. All rights reserved.</div>
                 </div>
@@ -805,9 +888,10 @@
     </div>
 
     <!-- ==================== LAYANAN SECTION ==================== -->
-    <section id="layanan" class="py-24 bg-white">
-        <div class="max-w-6xl mx-auto px-6">
-
+    <section id="layanan" class="relative overflow-hidden py-24 bg-white">
+        <img src="assets/Logo DLY/dly.png" alt="" aria-hidden="true"
+         class="pointer-events-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-80 md:h-[420px] w-auto object-contain invert mix-blend-multiply opacity-[0.08]">
+        <div class="relative z-10 max-w-6xl mx-auto px-6">
             <div class="text-center mb-16">
                 <span class="text-xs uppercase tracking-widest text-emerald-700 font-semibold mb-2 block">Our Services</span>
                 <h2 class="text-3xl md:text-4xl font-serif text-stone-900">Layanan Terbaik Dari Kami</h2>
@@ -857,28 +941,47 @@
         </div>
     </section>
 
-    <!-- ==================== FOOTER ==================== -->
-    <footer id="kontak" class="bg-stone-900 text-stone-400 py-12 px-6 border-t border-stone-800">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+   <!-- ==================== FOOTER / KONTAK ==================== -->
+    <!-- ==================== FOOTER / KONTAK ==================== -->
+    <footer id="kontak" class="bg-stone-900 text-stone-400 py-14 px-6 border-t border-stone-800">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start gap-10">
+            
+            <!-- Kiri: Brand & Sosmed -->
             <div>
                 <div class="text-xl font-serif tracking-wider font-semibold text-white mb-2">DLY PLANTS.</div>
-                <p class="text-xs font-light max-w-sm">Mewujudkan kolam alami impian yang jernih, sehat, dan menyatu dengan alam sejak tahun 2026.</p>
+                <p class="text-xs font-light leading-relaxed max-w-xs">
+                    Mewujudkan kolam alami impian yang jernih, sehat, dan menyatu dengan alam.
+                </p>
                 <div class="flex gap-4 mt-4 text-xs">
-                    <a href="https://www.instagram.com/dlydewanto?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="hover:text-white transition flex items-center gap-1">
-                        <span>Instagram</span>
-                    </a>
-                    <span class="text-stone-700">•</span>
-                    <a href="https://www.tiktok.com/@dlyplants?is_from_webapp=1&sender_device=pc" target="_blank" class="hover:text-white transition flex items-center gap-1">
-                        <span>TikTok</span>
-                    </a>
+                    <a href="https://www.instagram.com/dlydewanto?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="hover:text-emerald-400 transition">Instagram</a>
+                    <span class="text-stone-700">&bull;</span>
+                    <a href="https://www.tiktok.com/@dlyplants?is_from_webapp=1&sender_device=pc" target="_blank" class="hover:text-emerald-400 transition">TikTok</a>
                 </div>
             </div>
 
-            <div class="flex gap-8 text-sm font-light">
-                <a href="#home" class="hover:text-white transition">Home</a>
-                <a href="#portfolio" class="hover:text-white transition">Portofolio</a>
-                <a href="#layanan" class="hover:text-white transition">Layanan</a>
+            <!-- Kanan: Informasi Kontak -->
+            <div class="space-y-3 text-xs font-light md:text-right">
+                <h3 class="text-sm font-serif text-white tracking-wide mb-3">Kontak Kami</h3>
+                <a href="https://wa.me/6282242700204?text=Halo%20DLY%20PLANTS,%20saya%20tertarik%20konsultasi%20pembuatan%20natural%20pond." target="_blank" class="flex items-center md:justify-end gap-2.5 hover:text-emerald-400 transition">
+                    <span>+62 822-4270-0204</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" class="text-emerald-500 shrink-0">
+                        <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.948h.003c4.368 0 7.926-3.559 7.93-7.93a7.9 7.9 0 0 0-2.326-5.592m-5.607 11.366A6.52 6.52 0 0 1 4.96 13l-.249-.148-2.495.654.665-2.433-.162-.257a6.51 6.51 0 0 1-1.002-3.485c.002-3.593 2.932-6.525 6.529-6.525 1.74 0 3.379.679 4.611 1.913a6.49 6.49 0 0 1 1.917 4.615c-.004 3.593-2.93 6.526-6.528 6.526"/>
+                    </svg>
+                </a>
+                <a href="mailto:support@dlyplants.com" class="flex items-center md:justify-end gap-2.5 hover:text-emerald-400 transition">
+                    <span>support@dlyplants.com</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="text-emerald-500 shrink-0">
+                        <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                </a>
+                <div class="flex items-center md:justify-end gap-2.5">
+                    <span>Batang, Jawa Tengah</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="text-emerald-500 shrink-0">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                </div>
             </div>
+
         </div>
 
         <div class="max-w-6xl mx-auto mt-12 pt-6 border-t border-stone-800 text-center text-xs font-light">
@@ -1041,6 +1144,225 @@
             }
         });
     </script>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Buka/tutup menu saat tombol hamburger diklik
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        // Otomatis tutup menu saat salah satu link diklik di HP
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('flex');
+            });
+        });
+    </script>
+
+   <!-- ==================== MODAL SISTEM BIOLOGIS (REVISI) ==================== -->
+<div id="bio-modal" class="hidden fixed inset-0 z-[1000] items-center justify-center bg-stone-950/75 backdrop-blur-sm p-4" onclick="handleBioBackdrop(event)">
+    <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-stone-50 text-stone-800 rounded-xl shadow-2xl p-6 md:p-10 border border-stone-200">
+        
+        <!-- Tombol Tutup (X) -->
+        <button type="button" onclick="closeBioModal()" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded-full bg-stone-200/70 hover:bg-stone-300 text-stone-700 transition cursor-pointer">
+            &times;
+        </button>
+
+        <!-- Header Modal -->
+        <div class="pr-8 mb-6">
+            <span class="text-xs uppercase tracking-widest text-emerald-700 font-semibold block mb-1">Sistem Filtrasi Alami</span>
+            <h2 class="text-2xl md:text-3xl font-serif text-stone-900">Bagaimana Kolam Kami Tetap Jernih?</h2>
+            <p class="text-sm text-stone-600 mt-3 leading-relaxed font-light max-w-2xl">
+                Tanpa kaporit. Kolam alami bekerja seperti sungai kecil: airnya terus mengalir, disaring batu, dan dibersihkan oleh makhluk hidup.
+            </p>
+        </div>
+
+        <!-- Diagram Alur 5 Ikon Berurutan -->
+        <div class="mb-8 p-4 md:p-5 bg-white border border-stone-200 rounded-xl">
+            <div class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar pb-1">
+                
+                <!-- Ikon 1: Pompa -->
+                <div class="flex flex-col items-center text-center min-w-[72px] shrink-0">
+                    <div class="w-11 h-11 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mb-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] font-medium text-stone-800">Pompa</span>
+                </div>
+
+                <span class="text-stone-300 text-lg shrink-0 pb-4">&rarr;</span>
+
+                <!-- Ikon 2: Batu -->
+                <div class="flex flex-col items-center text-center min-w-[72px] shrink-0">
+                    <div class="w-11 h-11 rounded-full bg-stone-100 border border-stone-300 text-stone-700 flex items-center justify-center mb-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M4 17l3-7 5-2 6 3 2 6H4z"/><path d="M7 10l2 7"/><path d="M12 8l1 9"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] font-medium text-stone-800">Batu</span>
+                </div>
+
+                <span class="text-stone-300 text-lg shrink-0 pb-4">&rarr;</span>
+
+                <!-- Ikon 3: Bakteri -->
+                <div class="flex flex-col items-center text-center min-w-[72px] shrink-0">
+                    <div class="w-11 h-11 rounded-full bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center mb-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="4"/><circle cx="6" cy="8" r="1.5"/><circle cx="18" cy="7" r="1.5"/><circle cx="17" cy="17" r="2"/><circle cx="7" cy="16" r="1.5"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] font-medium text-stone-800">Bakteri</span>
+                </div>
+
+                <span class="text-stone-300 text-lg shrink-0 pb-4">&rarr;</span>
+
+                <!-- Ikon 4: Tanaman -->
+                <div class="flex flex-col items-center text-center min-w-[72px] shrink-0">
+                    <div class="w-11 h-11 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mb-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M12 22v-9"/><path d="M12 13C12 8 8 4 3 4c0 5 4 9 9 9z"/><path d="M12 13c0-5 4-9 9-9 0 5-4 9-9 9z"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] font-medium text-stone-800">Tanaman</span>
+                </div>
+
+                <span class="text-stone-300 text-lg shrink-0 pb-4">&rarr;</span>
+
+                <!-- Ikon 5: Kolam -->
+                <div class="flex flex-col items-center text-center min-w-[72px] shrink-0">
+                    <div class="w-11 h-11 rounded-full bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center mb-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] font-medium text-stone-800">Kolam</span>
+                </div>
+
+            </div>
+            <p class="text-[10px] text-center text-stone-400 mt-3 tracking-wide">
+                &#8635; Siklus berulang terus selama pompa menyala
+            </p>
+        </div>
+
+        <!-- Penjelasan 5 Langkah -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+            <div class="p-4 bg-white border border-stone-200 rounded-lg flex gap-3 items-start">
+                <span class="text-xs font-mono text-emerald-700 font-semibold mt-0.5">1.</span>
+                <div>
+                    <h3 class="text-sm font-serif text-stone-900 font-semibold">Air dialirkan</h3>
+                    <p class="text-xs text-stone-600 leading-relaxed font-light mt-0.5">
+                        Pompa memutar air dari kolam menuju area filter tanaman.
+                    </p>
+                </div>
+            </div>
+
+            <div class="p-4 bg-white border border-stone-200 rounded-lg flex gap-3 items-start">
+                <span class="text-xs font-mono text-emerald-700 font-semibold mt-0.5">2.</span>
+                <div>
+                    <h3 class="text-sm font-serif text-stone-900 font-semibold">Kotoran disaring</h3>
+                    <p class="text-xs text-stone-600 leading-relaxed font-light mt-0.5">
+                        Kerikil dan batu menahan kotoran yang terbawa air.
+                    </p>
+                </div>
+            </div>
+
+            <div class="p-4 bg-white border border-stone-200 rounded-lg flex gap-3 items-start">
+                <span class="text-xs font-mono text-emerald-700 font-semibold mt-0.5">3.</span>
+                <div>
+                    <h3 class="text-sm font-serif text-stone-900 font-semibold">Bakteri baik mengurai</h3>
+                    <p class="text-xs text-stone-600 leading-relaxed font-light mt-0.5">
+                        Bakteri yang hidup di sela batu mengubah zat berbahaya dari kotoran ikan menjadi nutrisi.
+                    </p>
+                </div>
+            </div>
+
+            <div class="p-4 bg-white border border-stone-200 rounded-lg flex gap-3 items-start">
+                <span class="text-xs font-mono text-emerald-700 font-semibold mt-0.5">4.</span>
+                <div>
+                    <h3 class="text-sm font-serif text-stone-900 font-semibold">Tanaman menyerap nutrisi</h3>
+                    <p class="text-xs text-stone-600 leading-relaxed font-light mt-0.5">
+                        Tanaman air memakai nutrisi itu untuk tumbuh, sehingga lumut tidak mudah berkembang.
+                    </p>
+                </div>
+            </div>
+
+            <div class="p-4 bg-white border border-stone-200 rounded-lg flex gap-3 items-start md:col-span-2">
+                <span class="text-xs font-mono text-emerald-700 font-semibold mt-0.5">5.</span>
+                <div>
+                    <h3 class="text-sm font-serif text-stone-900 font-semibold">Air bersih kembali ke kolam</h3>
+                    <p class="text-xs text-stone-600 leading-relaxed font-light mt-0.5">
+                        Siklus ini berulang terus selama pompa menyala.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Catatan Penting -->
+        <div class="p-4 bg-emerald-50/70 border border-emerald-200/80 rounded-lg text-xs text-stone-700 leading-relaxed mb-6">
+            <strong class="text-emerald-900 font-semibold">Perlu diketahui:</strong> kolam baru butuh beberapa minggu sampai bakteri dan tanamannya bekerja optimal. Kolam alami juga tetap perlu perawatan ringan, seperti memangkas tanaman dan membersihkan endapan.
+        </div>
+
+        <!-- Tombol Aksi Bawah -->
+        <div class="pt-4 border-t border-stone-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <a href="https://wa.me/6282242700204?text=Halo%20DLY%20PLANTS,%20saya%20ingin%20tanya%20lebih%20lanjut%20tentang%20sistem%20filtrasi%20biologis." target="_blank" class="text-xs font-medium text-emerald-700 hover:text-emerald-800 transition">
+                Konsultasi Sistem Kolam via WhatsApp &rarr;
+            </a>
+            <button type="button" onclick="closeBioModal()" class="w-full sm:w-auto px-6 py-2.5 text-sm font-medium bg-stone-900 text-white rounded-sm hover:bg-emerald-800 transition cursor-pointer">
+                Tutup
+            </button>
+        </div>
+
+    </div>
+</div>
+<script>
+    const bioModal = document.getElementById('bio-modal');
+
+    function openBioModal() {
+        bioModal.classList.remove('hidden');
+        bioModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeBioModal() {
+        bioModal.classList.add('hidden');
+        bioModal.classList.remove('flex');
+        document.body.style.overflow = '';
+    }
+
+    function handleBioBackdrop(event) {
+        if (event.target === bioModal) {
+            closeBioModal();
+        }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !bioModal.classList.contains('hidden')) {
+            closeBioModal();
+        }
+    });
+</script>
+
+<script>
+    function closeAndScroll(modalId, targetId) {
+        // 1. Tutup modal proyek
+        const modal = document.getElementById(modalId);
+        if (modal) modal.checked = false;
+
+        // 2. Gulir mulus ke bagian yang dituju setelah modal mulai menutup
+        setTimeout(() => {
+            const target = document.querySelector(targetId);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }, 120);
+    }
+</script>
 
 </body>
 </html>
